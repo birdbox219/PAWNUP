@@ -1,7 +1,13 @@
-# Nested engine source repository (tracked separately on branch prime-opt)
+# Nested engine source repositories (tracked separately)
 src-repo/
+src-repo-linux/
 
-# Compiled binaries and local backups/logs
+# Compiled binaries (Windows & Linux) and local backups/logs
 *.exe
+rustingstrata
+rustingstrata-prime
+rustingstrata-linux
+rustingstrata-opt
+rustingstrata-native
 *.bak
 *.log

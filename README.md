@@ -14,7 +14,8 @@ Custom Windows CUDA (`sm_89`) inference setup, source patches, and hardware-awar
     - Windows P-core-first `--pin` ordering (`cpu_worker.rs`), `QR<18>`/`QR<21>` + opt-in `STRATA_CUDA_SPLIT_MOE` (`cuda/`), and `FILE_FLAG_RANDOM_ACCESS` PLE file hints (`gguf.rs`).
 - **`rustingstrata-opt.exe`** — Preserved `v1.8.2` optimized build (`src-repo/` branch `backup-v1.8.2-opt`, `075b721`).
 - **`rustingstrata-native.exe`** / **`rustingstrata.exe`** — Preserved native & portable stock binaries (`-Binary native` / `-Binary stock`).
-- **[`start-qwen4.ps1`](start-qwen4.ps1)** & **[`start-qwen4-help.ps1`](start-qwen4-help.ps1)** — Hardware-aware PowerShell launcher and full CLI reference.
+- **[`start-qwen4.ps1`](start-qwen4.ps1)** & **[`start-qwen4-help.ps1`](start-qwen4-help.ps1)** — Hardware-aware Windows PowerShell launcher and full CLI reference.
+- **[`setup-linux.sh`](setup-linux.sh)** & **[`start-qwen4.sh`](start-qwen4.sh)** — Portable Linux installer (prebuilt release or native `--build-source`, hardware/CUDA diagnostics, model downloader, calibration) and Linux launcher (including CUDA UVA `--kv-host`).
 - **`run-qwen4-*.bat`** — One-click Windows shortcuts (personal laptop profiles, legacy presets, `pc-16gb-128k`, and `auto-any-pc`).
 
 ---
@@ -25,8 +26,8 @@ Place all model files inside `..\qwen4\` (or pass `-ModelDir <path>`). Exact Hug
 
 | Component | Expected Filename / Path | Size | Hugging Face Source / Direct Download |
 | --- | --- | ---: | --- |
-| **Main Model Weights** *(required)* | `Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf` *(+ shard `00002`)* | ~15.5 GB | [`ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF`](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) *(base: [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B), Strata ref: [`strata-engine/Qwen4-35B-A3B-Strata`](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata))* |
-| **PLE N-Gram Table** *(required)* | `Qwen4-35B-A3B-ngram-Q8_0.gguf` | ~21.7 GB | [`ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF`](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) *(also hosted in [`strata-engine/Qwen4-35B-A3B-Strata`](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata))* |
+| **Main Model Weights** *(required)* | `Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf` | ~14.5 GiB | [`ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF`](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) ([Direct GGUF](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/resolve/main/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf) · base: [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B) · ref: [`strata-engine/Qwen4-35B-A3B-Strata`](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata)) |
+| **PLE N-Gram Table** *(required)* | `Qwen4-35B-A3B-ngram-Q8_0.gguf` | ~20.3 GiB | [`ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF`](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) ([Direct PLE GGUF](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/resolve/main/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf) · also in [`strata-engine/Qwen4-35B-A3B-Strata`](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata)) |
 | **Uncensored LoRA** *(optional, `-Uncensored`)* | `Qwen4-35B-A3B-Uncensored-Heretic-v3-LoRA.gguf` | ~200 MB | [`OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF`](https://huggingface.co/OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF) ([Direct GGUF LoRA](https://huggingface.co/OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF/resolve/main/lora/Qwen4-35B-A3B-Uncensored-Heretic-v3-LoRA.gguf)) |
 | **Vision Projector** *(optional, `-Vision` / `-VisionGpu`)* | `mmproj-Qwen4-35B-A3B-BF16.gguf` | ~903 MB | [`ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF`](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) ([Direct mmproj](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/resolve/main/mmproj-Qwen4-35B-A3B-BF16.gguf)) |
 | **DFlash2 Drafter** *(optional, `-DFlash`)* | `dflash2\config.json` + `dflash2\model.safetensors` | ~790 MB | [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) ([`config.json`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2/resolve/main/config.json), [`model.safetensors`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2/resolve/main/model.safetensors)) |
@@ -118,6 +119,37 @@ Clone this repository and download the compiled Windows CUDA binaries from the [
    ```powershell
    .\rustingstrata-prime.exe calibrate --model "..\qwen4\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf" --ple "..\qwen4\Qwen4-35B-A3B-ngram-Q8_0.gguf" --gpu --backend cuda --ctx 131072 --kv turbo3 --prefill-cpu --threads 8 --minutes 4 --samples 10 --pretty
    ```
+
+---
+
+## Linux Quick Start (`setup-linux.sh` & `start-qwen4.sh`)
+
+```bash
+git clone https://github.com/birdbox219/PAWNUP.git
+cd PAWNUP
+chmod +x setup-linux.sh start-qwen4.sh
+
+# 1. Inspect CPU SIMD, RAM, GPU VRAM, CUDA libnvrtc.so, and hugepages
+./setup-linux.sh --check-only
+
+# 2. Install prebuilt Linux x86_64 release + download Qwen4 GGUF + PLE weights (~35 GiB)
+./setup-linux.sh --prebuilt --download-models
+
+# Or compile natively with RUSTFLAGS="-C target-cpu=native" (needs rustc >= 1.95) + calibrate:
+./setup-linux.sh --build-source --download-models --uncensored --calibrate
+```
+
+Launch with automatic hardware detection (`--profile auto-any-pc`, default) or the dedicated 16 GB desktop profile (`--profile pc-16gb-128k`):
+
+```bash
+./start-qwen4.sh --profile auto-any-pc
+./start-qwen4.sh --profile pc-16gb-128k
+```
+
+- **Linux-only `--kv-host` (CUDA UVA):** Unlike Windows WDDM, Linux NVIDIA drivers expose Unified Virtual Addressing (`host == dev` pointers), so `--kv-host` (`STRATA_KV_HOST=all`) works natively on Linux to offload KV cache to host RAM (with 2 MB Transparent Huge Pages) and pack extra experts into VRAM:
+  ```bash
+  ./start-qwen4.sh --profile deep-256k --kv-host
+  ```
 
 ---
 

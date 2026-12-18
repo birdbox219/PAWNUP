@@ -109,7 +109,7 @@ For maximum prefill throughput on large codebases (`671–915 tok/s` pp, `53.4 t
 
 ### Installing on Another Windows PC (Prerequisites)
 
-Copy the `backend-rustingstrata\` folder (or clone this repo + copy the 4 `.exe` files) and download the files from [Models, LoRA & Optional Downloads](#models-lora--optional-downloads) into `..\qwen4\` (or pass `-ModelDir <path>`):
+Clone this repository and download the compiled Windows CUDA binaries from the [v1.8.5-prime GitHub Release](https://github.com/birdbox219/PAWNUP/releases/tag/v1.8.5-prime) (verify via `SHA256SUMS.txt` or `gh release download v1.8.5-prime`), then place the files from [Models, LoRA & Optional Downloads](#models-lora--optional-downloads) into `..\qwen4\` (or pass `-ModelDir <path>`):
 
 1. **NVIDIA GPU Driver** (`nvcuda.dll`).
 2. **NVIDIA CUDA Toolkit 12.x or 13.x** (`nvrtc64_120_0.dll` or `nvrtc64_130_0.dll` — `start-qwen4.ps1` auto-discovers installed `C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v*\bin*`).

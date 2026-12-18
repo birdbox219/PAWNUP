@@ -19,6 +19,20 @@ Custom Windows CUDA (`sm_89`) inference setup, source patches, and hardware-awar
 
 ---
 
+## Models, LoRA & Optional Downloads
+
+Place all model files inside `..\qwen4\` (or pass `-ModelDir <path>`). Exact Hugging Face sources used by this setup:
+
+| Component | Expected Filename / Path | Size | Hugging Face Source / Direct Download |
+| --- | --- | ---: | --- |
+| **Main Model Weights** *(required)* | `Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf` *(+ shard `00002`)* | ~15.5 GB | [`ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF`](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) *(base: [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B), Strata ref: [`strata-engine/Qwen4-35B-A3B-Strata`](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata))* |
+| **PLE N-Gram Table** *(required)* | `Qwen4-35B-A3B-ngram-Q8_0.gguf` | ~21.7 GB | [`ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF`](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) *(also hosted in [`strata-engine/Qwen4-35B-A3B-Strata`](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata))* |
+| **Uncensored LoRA** *(optional, `-Uncensored`)* | `Qwen4-35B-A3B-Uncensored-Heretic-v3-LoRA.gguf` | ~200 MB | [`OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF`](https://huggingface.co/OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF) ([Direct GGUF LoRA](https://huggingface.co/OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF/resolve/main/lora/Qwen4-35B-A3B-Uncensored-Heretic-v3-LoRA.gguf)) |
+| **Vision Projector** *(optional, `-Vision` / `-VisionGpu`)* | `mmproj-Qwen4-35B-A3B-BF16.gguf` | ~903 MB | [`ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF`](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) ([Direct mmproj](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/resolve/main/mmproj-Qwen4-35B-A3B-BF16.gguf)) |
+| **DFlash2 Drafter** *(optional, `-DFlash`)* | `dflash2\config.json` + `dflash2\model.safetensors` | ~790 MB | [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) ([`config.json`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2/resolve/main/config.json), [`model.safetensors`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2/resolve/main/model.safetensors)) |
+
+---
+
 ## Measured Benchmarks (RTX 4060 Laptop 8 GB + i7-13650HX + 32 GB DDR5-4800)
 
 ### 1. Real Multi-Turn Coding Workload (~15K Cold Prompt -> ~18.7K Cached 1,024-Tok Refactor -> ~19K 600-Tok Unit Tests)
@@ -95,7 +109,7 @@ For maximum prefill throughput on large codebases (`671–915 tok/s` pp, `53.4 t
 
 ### Installing on Another Windows PC (Prerequisites)
 
-Copy the `backend-rustingstrata\` folder (or clone this repo + copy the 4 `.exe` files) and put the Qwen4 GGUF files in `..\qwen4\` (or pass `-ModelDir <path>`):
+Copy the `backend-rustingstrata\` folder (or clone this repo + copy the 4 `.exe` files) and download the files from [Models, LoRA & Optional Downloads](#models-lora--optional-downloads) into `..\qwen4\` (or pass `-ModelDir <path>`):
 
 1. **NVIDIA GPU Driver** (`nvcuda.dll`).
 2. **NVIDIA CUDA Toolkit 12.x or 13.x** (`nvrtc64_120_0.dll` or `nvrtc64_130_0.dll` — `start-qwen4.ps1` auto-discovers installed `C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v*\bin*`).

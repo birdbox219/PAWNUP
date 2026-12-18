@@ -1,0 +1,7 @@
+# Nested engine source repository (tracked separately on branch prime-opt)
+src-repo/
+
+# Compiled binaries and local backups/logs
+*.exe
+*.bak
+*.log
